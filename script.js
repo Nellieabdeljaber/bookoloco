@@ -118,7 +118,8 @@ function isBookSoldOut(b) {
 function renderBooks() {
   const list = getActiveBooks();
   $('#bookGrid').innerHTML = list.map(b => {
-  const out = isPaper(b) ? true : isBookSoldOut(b), l = out ? 0 : left(b);
+  const out = String(b.format).toLowerCase().includes('paperback'), l = out ? 0 : left(b);
+
 
 
     return `<article class="card ${out ? 'soldout' : ''}" data-open="${esc(b.id)}" tabindex="0" aria-label="${esc(b.title)} ${esc(b.format)}">
