@@ -118,7 +118,8 @@ function isBookSoldOut(b) {
 function renderBooks() {
   const list = getActiveBooks();
   $('#bookGrid').innerHTML = list.map(b => {
-    const out = isBookSoldOut(b), l = left(b);
+   const out = true, l = 0;
+
     return `<article class="card ${out ? 'soldout' : ''}" data-open="${esc(b.id)}" tabindex="0" aria-label="${esc(b.title)} ${esc(b.format)}">
       <span class="sign ${signClass(b)}">${esc(b.format)}</span>
       ${out ? '<span class="stamp">Sold Out</span>' : ''}
